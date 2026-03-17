@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أجمل هدية لغزل</title>
+    <style>
+        body { background-color: #fff0f3; font-family: 'Arial', sans-serif; text-align: center; color: #c9184a; margin: 0; padding: 0; overflow-x: hidden; background: radial-gradient(circle,#fff0f3,#ffc2d1); }
+        .star { position: fixed; width: 2px; height: 2px; background: white; animation: blink 2s infinite; z-index: -1; }
+        @keyframes blink { 0%,100% { opacity: 0 } 50% { opacity: 1 } }
+        #login-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #ffccd5; z-index: 100; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        #main-content { display: none; padding: 20px; animation: fadeIn 1.5s ease; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px) } to { opacity: 1; transform: translateY(0) } }
+        .heart { color: #ff4d6d; font-size: 20px; position: fixed; top: -10%; z-index: -1; animation: fall 3s linear forwards; pointer-events: none; }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+        input { padding: 12px; border-radius: 20px; border: 2px solid #ff4d6d; margin: 10px; text-align: center; outline: none; }
+        button { background: #ff4d6d; color: white; border: none; padding: 10px 25px; border-radius: 20px; font-size: 18px; cursor: pointer; margin: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .card { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 10px 20px rgba(0,0,0,0.05); margin: 20px auto; width: 85%; }
+        .timer { font-size: 1.2rem; font-weight: bold; line-height: 1.6; }
+        .whatsapp-btn { background: #25d366; color: white; text-decoration: none; padding: 12px 25px; border-radius: 30px; display: inline-block; margin-top: 20px; font-weight: bold; }
+        .fingerprint { font-size: 50px; cursor: pointer; display: block; margin: 10px auto; width: 80px; height: 80px; line-height: 80px; border: 2px dashed #ff4d6d; border-radius: 50%; }
+    </style>
+</head>
+<body>
+
+<div id="login-screen">
+    <h2>اكتبي الباسورد يا غزل ❤️</h2>
+    <input type="password" id="pass" placeholder="كلمة السر...">
+    <button onclick="checkPass()">دخول ✨</button>
+</div>
+
+<div id="main-content">
+    <h1>كل سنة وأنتِ طيبة يا غزل ❤️</h1>
+    <p>أجمل بنوتة 2/2/2010</p>
+
+    <div class="card timer" id="timer">بيتم حساب وقتنا...</div>
+
+    <div class="card">
+        <h3 style="color: #ff4d6d;">مقياس الحب ❤️</h3>
+        <div id="loveBox" style="font-size: 20px; margin-bottom: 10px;">اضغطي عشان تشوفي غلاوتك</div>
+        <button onclick="loveMeter()">قياس الحب ✨</button>
+    </div>
+
+    <div class="card">
+        <h3 style="color: #ff4d6d;">بصمة قلبك 💍</h3>
+        <p>ثبتي صباعك هنا يا أغلى غزل :</p>
+        <div class="fingerprint" onclick="showFingerprintMsg()">☝️</div>
+        <p id="fingerMsg" style="display:none; font-weight:bold; color: #c9184a; margin-top:15px;"></p>
+    </div>
+
+    <div class="card">
+        <h3 style="color: #ff4d6d;">رسالة من قلبي 💌</h3>
+        <p id="typewriter"></p>
+    </div>
+
+    <a href="https://wa.me/201095098804" class="whatsapp-btn">كلميني واتساب 💚</a>
+    <div style="margin-top: 30px;">🌷🌷🌷🌷🌷🌷</div>
+</div>
+
+<script>
+    let love = 0;
+
+    function checkPass() {
+        if(document.getElementById("pass").value.toLowerCase() == "ghazal") {
+            document.getElementById("login-screen").style.display = "none";
+            document.getElementById("main-content").style.display = "block";
+            startTimer();
+            createStars();
+            typeWriter();
+            setInterval(createHeart, 400);
+        } else { alert("الباسورد غلط! اكتبي ghazal"); }
+    }
+
+    function startTimer() {
+        const start = new Date("2025-02-22T00:00:00").getTime();
+        setInterval(() => {
+            const diff = new Date().getTime() - start;
+            const d = Math.floor(diff / 86400000);
+            const h = Math.floor((diff % 86400000) / 3600000);
+            const m = Math.floor((diff % 3600000) / 60000);
+            const s = Math.floor((diff % 60000) / 1000);
+            document.getElementById("timer").innerHTML = `بقالنا سوا: <br> ${d} يوم و ${h} ساعة <br> ${m} دقيقة و ${s} ثانية ❤️`;
+        }, 1000);
+    }
+
+    function loveMeter() {
+        if(love < 100) {
+            love += 20;
+            document.getElementById("loveBox").innerHTML = `نسبة حبي ليكي: ${love}% ❤️`;
+        } else {
+            document.getElementById("loveBox").innerHTML = "حبي ليكي ملوش نهاية! ∞ ❤️";
+        }
+    }
+
+    function showFingerprintMsg() {
+        const msg = document.getElementById("fingerMsg");
+        msg.style.display = "block";
+        msg.innerHTML = "يا أغلى غزل في الدنيا، بصمتك محفورة في قلبي وحبي ليكي بيزيد كل ثانية.. انتي نصي الثاني وكل دنيتي.. ❤️💍";
+    }
+
+    function typeWriter() {
+        const text = "يا غزل، حبيت أعملك المفاجأة دي عشان أقولك إنك أحلى حاجة حصلت في حياتي.. ربنا يخليكي ليا دايماً. ✨";
+        let i = 0;
+        const speed = 50;
+        function type() {
+            if (i < text.length) {
+                document.getElementById("typewriter").innerHTML += text.charAt(i);
+                i++;
+                setTimeout(type, speed);
+            }
+        }
+        type();
+    }
+
+    function createHeart() {
+        const h = document.createElement("div");
+        h.classList.add("heart");
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        h.style.animationDuration = Math.random() * 2 + 3 + "s";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+    }
+
+    function createStars() {
+        for(let i=0; i<50; i++) {
+            const s = document.createElement("div");
+            s.className = "star";
+            s.style.left = Math.random() * 100 + "vw";
+            s.style.top = Math.random() * 100 + "vh";
+            document.body.appendChild(s);
+        }
+    }
+</script>
+</body>
+</html>
